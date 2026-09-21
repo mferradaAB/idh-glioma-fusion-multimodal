@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Datos pesados y modelos: no van a git (se regeneran con los notebooks)
+data/raw/
+data/interim/
+data/processed/
+results/models/
+*.h5
+*.keras

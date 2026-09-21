@@ -1,0 +1,38 @@
+# Configuración central del proyecto. Todos los notebooks la leen con tesis.config.load_config()
+project:
+  name: tesis-idh-multimodal
+
+seed: 42
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  splits: data/splits
+  results: results
+  tables: results/tables
+  figures: results/figures
+  models: results/models
+
+data:
+  collection: TCGA-LGG          # gliomas grado 2 y 3
+  sequences: [T1, T1c, T2, FLAIR]
+  clinical_vars: [age, sex]     # únicas variables clínicas de entrada
+  target: idh_status            # mutante vs. wildtype
+  image_size: [224, 224]
+  # Excluidas por fuga de información (ver alcance del anteproyecto):
+  excluded_vars: [grade, codeletion_1p19q, overall_survival]
+  # Pendientes de decidir (registrar la decisión en docs/decisiones.md):
+  channels: null                # p. ej. [T1c, T2, FLAIR] -> 3 canales para VGG16
+  slices_per_patient: null
+  slice_selection: null         # p. ej. "max_tumor_area" | "central"
+
+validation:
+  n_splits: 5
+  n_repeats: null               # pendiente
+  patient_level: true           # partición SIEMPRE a nivel de paciente
+
+training:
+  batch_size: 16
+  epochs: null
+  learning_rate: null
