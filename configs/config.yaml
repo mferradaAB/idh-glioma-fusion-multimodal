@@ -15,17 +15,18 @@ paths:
   models: results/models
 
 data:
-  collection: TCGA-LGG          # gliomas grado 2 y 3
+  source_collection: TCGA-LGG   
+  dataset: BraTS-TCGA-LGG 
   sequences: [T1, T1c, T2, FLAIR]
-  clinical_vars: [age, sex]     # únicas variables clínicas de entrada
+  clinical_vars: [age, sex]   
   target: idh_status            # mutante vs. wildtype
   image_size: [224, 224]
-  # Excluidas por fuga de información (ver alcance del anteproyecto):
   excluded_vars: [grade, codeletion_1p19q, overall_survival]
-  # Pendientes de decidir (registrar la decisión en docs/decisiones.md):
-  channels: null                # p. ej. [T1c, T2, FLAIR] -> 3 canales para VGG16
-  slices_per_patient: null
-  slice_selection: null         # p. ej. "max_tumor_area" | "central"
+  channels: [t1c, t2, flair]    # 3 canales -> compatible con redes preentrenadas (RGB)
+  slice_selection: "max_tumor_area"   # corte con más vóxeles de tumor según la segmentación de BraTS
+  slice_axis: axial             # único plano usado por ahora
+  # Se usa BraTS-TCGA-LGG (máscaras ya hechas) en vez de segmentar TCGA-LGG completo: los pacientes
+  # son prácticamente los mismos y el objetivo es comparar modelos, no desarrollar la segmentación.
 
 validation:
   n_splits: 5

@@ -4,10 +4,13 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
     "matplotlib>=3.11.2",
+    "nibabel>=5.4.2",
     "numpy>=2.5.3",
     "pandas>=3.0.6",
     "pyyaml>=6.0.3",
+    "requests>=2.34.2",
     "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
     "tensorflow[and-cuda]==2.21.0",
 ]
 

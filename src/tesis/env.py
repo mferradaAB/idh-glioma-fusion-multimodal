@@ -17,8 +17,16 @@ import random
 import site
 
 import numpy as np
+import pandas as pd
 
 from .config import load_config
+
+# pandas 3 usa PyArrow para columnas de texto si está instalado. Si el pyarrow del
+# entorno queda incompleto o desincronizado (p. ej. tras instalar/quitar un paquete
+# que lo trae como dependencia transitiva, como idc-index), operaciones tan básicas
+# como value_counts() fallan con ModuleNotFoundError. Se desactiva para no depender
+# del estado de esa librería, que este proyecto no necesita.
+pd.set_option("future.infer_string", False)
 
 
 def _preload_cusolver() -> bool:

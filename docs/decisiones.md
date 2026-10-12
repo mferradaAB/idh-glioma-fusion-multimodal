@@ -3,7 +3,7 @@
 Anota cada decisión con fecha, alternativas consideradas y motivo. Sirve directamente para la sección de metodología.
 
 ## Pendientes
-- [ ] Cómo alimentar VGG16 (3 canales): ¿T1c+T2+FLAIR? ¿una secuencia por experimento?
+- [X] Cómo alimentar VGG16 (3 canales): ¿T1c+T2+FLAIR? ¿una secuencia por experimento?
 - [ ] Selección de cortes 2D (¿máscaras tumorales? ¿cortes centrales? ¿cuántos por paciente?)
 - [ ] Agregación de predicciones por paciente (media de probabilidades, voto, etc.)
 - [ ] Protocolo de validación (k-fold estratificado a nivel de paciente, ¿repetido?)
@@ -22,3 +22,7 @@ Anota cada decisión con fecha, alternativas consideradas y motivo. Sirve direct
 
 ## Decisiones tomadas
 (fecha — decisión — alternativas — motivo)
+
+28/09/2026 - slice_selection: "max_tumor_area" - no hay - ningun paciente dio voxel = 0 en el tumor
+
+28/09/2026 - canales a ocupar [t1c, t2, flair] - no hay - como es la estructura sin nada del cerebro no da la suficiente informacion del tumor
