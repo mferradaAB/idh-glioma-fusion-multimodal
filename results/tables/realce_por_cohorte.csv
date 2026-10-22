@@ -1,0 +1,5 @@
+,clase,con_realce,pacientes,% con realce
+ucsf,IDH-mutante,18,75,24.0
+ucsf,IDH-wildtype,6,24,25.0
+tcga,IDH-mutante,36,53,67.9
+tcga,IDH-wildtype,9,12,75.0

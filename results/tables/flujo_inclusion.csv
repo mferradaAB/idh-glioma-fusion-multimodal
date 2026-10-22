@@ -1,0 +1,4 @@
+cohorte,motivo,pacientes
+ucsf,INCLUIDOS,99
+ucsf,"excluido: grado 4 fuera de [2, 3]",396
+tcga,INCLUIDOS,65

@@ -1,0 +1,123 @@
+{
+  "backbone": "vgg16",
+  "model": "baseline_unimodal",
+  "train_cohort": "ucsf",
+  "loo": {
+    "n": 99,
+    "n_pos": 75,
+    "n_neg": 24,
+    "threshold": 0.5,
+    "auc": 0.7255555555555556,
+    "accuracy": 0.7777777777777778,
+    "balanced_accuracy": 0.655,
+    "f1_macro": 0.6675824175824175,
+    "f1_class0": 0.47619047619047616,
+    "f1_class1": 0.8589743589743589,
+    "sensitivity": 0.8933333333333333,
+    "specificity": 0.4166666666666667,
+    "confusion_matrix": {
+      "tn": 10,
+      "fp": 14,
+      "fn": 8,
+      "tp": 67
+    },
+    "ci95_bootstrap": {
+      "auc": [
+        0.5955555555555556,
+        0.8338888888888889
+      ],
+      "accuracy": [
+        0.7070707070707071,
+        0.8484848484848485
+      ],
+      "balanced_accuracy": [
+        0.5575,
+        0.7591666666666667
+      ],
+      "f1_macro": [
+        0.558641975308642,
+        0.7734553775743707
+      ]
+    },
+    "ci95_auc_delong": [
+      0.6014432708679551,
+      0.8496678402431559
+    ]
+  },
+  "external": {
+    "n": 65,
+    "n_pos": 53,
+    "n_neg": 12,
+    "threshold": 0.5,
+    "auc": 0.6808176100628931,
+    "accuracy": 0.6923076923076923,
+    "balanced_accuracy": 0.5856918238993711,
+    "f1_macro": 0.5666666666666667,
+    "f1_class0": 0.3333333333333333,
+    "f1_class1": 0.8,
+    "sensitivity": 0.7547169811320755,
+    "specificity": 0.4166666666666667,
+    "confusion_matrix": {
+      "tn": 5,
+      "fp": 7,
+      "fn": 13,
+      "tp": 40
+    },
+    "ci95_bootstrap": {
+      "auc": [
+        0.5172955974842768,
+        0.8349056603773585
+      ],
+      "accuracy": [
+        0.5846153846153846,
+        0.8
+      ],
+      "balanced_accuracy": [
+        0.44182389937106914,
+        0.7389937106918238
+      ],
+      "f1_macro": [
+        0.44211151468704574,
+        0.6966666666666667
+      ]
+    },
+    "ci95_auc_delong": [
+      0.5223758280748348,
+      0.8392593920509509
+    ]
+  },
+  "external_at_loo_youden_threshold": {
+    "n": 65,
+    "n_pos": 53,
+    "n_neg": 12,
+    "threshold": 0.6138447523117065,
+    "auc": 0.6808176100628931,
+    "accuracy": 0.6307692307692307,
+    "balanced_accuracy": 0.5801886792452831,
+    "f1_macro": 0.5390070921985816,
+    "f1_class0": 0.3333333333333333,
+    "f1_class1": 0.7446808510638298,
+    "sensitivity": 0.660377358490566,
+    "specificity": 0.5,
+    "confusion_matrix": {
+      "tn": 6,
+      "fp": 6,
+      "fn": 18,
+      "tp": 35
+    }
+  },
+  "train_config": {
+    "head": "mlp",
+    "hidden_dim": 256,
+    "dropout": 0.5,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "epochs": 40,
+    "batch_size": 64,
+    "n_seeds": 3,
+    "class_weighting": true,
+    "patient_balanced": true,
+    "threshold": 0.5
+  },
+  "pretrained": true
+}

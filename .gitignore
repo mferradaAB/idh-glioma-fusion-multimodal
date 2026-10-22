@@ -10,3 +10,6 @@ data/processed/
 results/models/
 *.h5
 *.keras
+
+# Datos sintéticos de prueba (tests/make_synthetic.py)
+synthetic_data/

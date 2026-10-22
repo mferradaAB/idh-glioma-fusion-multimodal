@@ -12,6 +12,8 @@ dependencies = [
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
     "tensorflow[and-cuda]==2.21.0",
+    "torch>=2.14.1",
+    "torchvision>=0.29.1",
 ]
 
 [build-system]

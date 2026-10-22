@@ -14,26 +14,27 @@ paths:
   figures: results/figures
   models: results/models
 
+# Diseño vigente desde 2026-10-12 (ver docs/decisiones.md). Los parámetros del pipeline
+# (cohortes, preprocesamiento, backbones, cabeza, evaluación) viven en configs/pipeline.yaml,
+# que es la fuente de verdad; aquí solo queda el resumen que leen los notebooks.
 data:
-  source_collection: TCGA-LGG   
-  dataset: BraTS-TCGA-LGG 
-  sequences: [T1, T1c, T2, FLAIR]
-  clinical_vars: [age, sex]   
-  target: idh_status            # mutante vs. wildtype
+  train_cohort: UCSF-PDGM          # grado 2–3 (WHO CNS 2021); data/raw/UCSF-PDGM-v5
+  external_cohort: BraTS-TCGA-LGG  # validación externa; nunca se usa para entrenar ni ajustar
+  clinical_vars: [age, sex]
+  target: idh_status            # 1 = IDH-mutante, 0 = IDH-wildtype
   image_size: [224, 224]
-  excluded_vars: [grade, codeletion_1p19q, overall_survival]
+  excluded_vars: [codeletion_1p19q, overall_survival]
   channels: [t1c, t2, flair]    # 3 canales -> compatible con redes preentrenadas (RGB)
-  slice_selection: "max_tumor_area"   # corte con más vóxeles de tumor según la segmentación de BraTS
+  slice_selection: "max_tumor_area"   # los n_slices cortes con más vóxeles de tumor según la segmentación
+  n_slices: 10
   slice_axis: axial             # único plano usado por ahora
-  # Se usa BraTS-TCGA-LGG (máscaras ya hechas) en vez de segmentar TCGA-LGG completo: los pacientes
-  # son prácticamente los mismos y el objetivo es comparar modelos, no desarrollar la segmentación.
 
 validation:
-  n_splits: 5
-  n_repeats: null               # pendiente
+  scheme: leave-one-out         # sobre UCSF-PDGM, a nivel de paciente
   patient_level: true           # partición SIEMPRE a nivel de paciente
+  external: true                # modelo final entrenado con todo UCSF-PDGM, evaluado en BraTS-TCGA-LGG
 
-training:
-  batch_size: 16
-  epochs: null
-  learning_rate: null
+pipeline:
+  package: tesis.pipeline
+  config: configs/pipeline.yaml
+  framework: pytorch            # backbones congelados VGG16 / ResNet50 (torchvision, ImageNet)

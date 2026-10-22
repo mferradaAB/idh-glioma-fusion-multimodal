@@ -1,0 +1,116 @@
+# =====================================================================
+# Configuración del pipeline – Predicción del estado IDH en glioma
+# Etapa: modelo baseline unimodal (OE1 + OE2)
+# Todas las rutas son relativas a la raíz del proyecto.
+# =====================================================================
+
+seed: 42
+output_dir: data/processed     # manifiestos, cortes, features y descriptores (regenerable, fuera de git)
+results_dir: results/metrics    # métricas, predicciones por paciente y curvas ROC
+
+# ---------------------------------------------------------------------
+# Cohortes
+# ---------------------------------------------------------------------
+cohorts:
+
+  ucsf:                        # conjunto de entrenamiento (LOO)
+    role: train
+    images_root: data/raw/UCSF-PDGM-v5     # carpeta con las subcarpetas *_nifti
+    clinical_csv: data/interim/UCSF-PDGM-metadata_v5.csv
+    id_regex: 'UCSF-PDGM-(\d+)'            # se normaliza al número (004 == 0004)
+    id_prefix: 'UCSF-PDGM-'
+    exclude_id_regex: '_FU\d+d'            # filas del CSV de estudios de seguimiento (6, todos grado 4): no son la MRI preoperatoria
+    columns:                               # verificados contra el encabezado real de UCSF-PDGM-metadata_v5.csv
+      id: ID
+      age: Age at MRI
+      sex: Sex
+      idh: IDH
+      grade: WHO CNS Grade
+      prior_biopsy: Biopsy prior to imaging   # dejar vacío ('') si no existe
+    include_grades: [2, 3]
+    exclude_prior_biopsy: false            # DECISIÓN PENDIENTE con el profesor guía (ver docs/decisiones.md)
+    files:                                 # regex sobre el nombre de archivo; se usa el primer patrón que encuentre
+      # anclado al inicio: excluye *_bias y los 6 estudios de seguimiento (UCSF-PDGM-XXXX_FUnnnd_*)
+      t1c:   ['^UCSF-PDGM-\d+_T1c\.nii(\.gz)?$']
+      t2:    ['^UCSF-PDGM-\d+_T2\.nii(\.gz)?$']
+      flair: ['^UCSF-PDGM-\d+_FLAIR\.nii(\.gz)?$']
+      seg:   ['^UCSF-PDGM-\d+_tumor_segmentation\.nii(\.gz)?$']
+
+  tcga:                        # validación externa (nunca se usa para entrenar ni ajustar)
+    role: external
+    images_root: data/raw/BraTS-TCGA-LGG
+    clinical_csv: results/tables/cohorte_brats_lgg.csv   # generado por notebooks/01_conteo_cohorte.ipynb (cBioPortal)
+    id_regex: '(TCGA-[A-Z0-9]{2}-[A-Z0-9]{4})'
+    id_prefix: ''
+    columns:
+      id: PatientID
+      age: age
+      sex: sex
+      idh: idh_status
+      grade: ''                            # BraTS-TCGA-LGG ya es grado 2–3 (gradación histológica, no WHO 2021)
+      prior_biopsy: ''
+    include_grades: []
+    exclude_prior_biopsy: false
+    files:
+      t1c:   ['_t1Gd\.nii(\.gz)?$']
+      t2:    ['_t2\.nii(\.gz)?$']
+      flair: ['_flair\.nii(\.gz)?$']
+      seg:   ['_GlistrBoost_ManuallyCorrected\.nii(\.gz)?$', '_GlistrBoost\.nii(\.gz)?$']
+
+# Cómo se interpreta la columna IDH (regex, sin distinguir mayúsculas).
+# Lo que no calce con ninguna se EXCLUYE y queda registrado en el reporte de inclusión.
+idh_mapping:
+  wildtype_regex: 'wild|^wt$|^0$|negative|not mut|non-?mut|unmut'   # se evalúa ANTES que mutant_regex
+  mutant_regex: 'mut|r132|r172|arg132|arg172|^1$|positive'
+sex_mapping:                   # codificación usada más adelante por la rama tabular
+  male_regex: '^m'
+  female_regex: '^f'
+
+# ---------------------------------------------------------------------
+# Preprocesamiento (OE1)
+# ---------------------------------------------------------------------
+preprocess:
+  channels: [t1c, t2, flair]   # orden de canales → (R, G, B) del backbone
+  n_slices: 10                 # cortes axiales por paciente: los de mayor área tumoral
+  min_tumor_voxels: 50         # un corte entra solo si tiene al menos este nº de vóxeles de tumor
+  image_size: 224
+  clip_percentiles: [0.5, 99.5]  # normalización por secuencia, dentro del cerebro
+  crop_to_brain: true          # recorte cuadrado a la caja del cerebro (homologa campos de visión)
+  enhancing_label: 4           # convención BraTS: 1 NCR/NET, 2 edema, 4 realce
+  necrosis_label: 1
+
+# ---------------------------------------------------------------------
+# Extracción de características (backbone congelado)
+# ---------------------------------------------------------------------
+features:
+  backbones: [resnet50, vgg16]
+  pretrained: true             # pesos ImageNet (se descargan la primera vez)
+  n_aug: 10                    # vistas aumentadas precalculadas por corte (solo se usan en entrenamiento)
+  augment:
+    hflip_p: 0.5
+    rotation_deg: 10
+    scale: [0.9, 1.1]
+    intensity_gamma: [0.85, 1.15]
+  batch_size: 32
+  device: auto                 # auto | cuda | cpu
+
+# ---------------------------------------------------------------------
+# Clasificador baseline (cabeza entrenable)
+# Hiperparámetros FIJADOS A PRIORI: no se ajustan mirando el resultado LOO.
+# ---------------------------------------------------------------------
+train:
+  head: mlp                    # mlp | linear
+  hidden_dim: 256
+  dropout: 0.5
+  lr: 0.001
+  weight_decay: 0.001
+  epochs: 40
+  batch_size: 64
+  n_seeds: 3                   # modelos por fold; la probabilidad final es su promedio
+  class_weighting: true        # pondera por desbalance de clases (calculado en cada fold)
+  patient_balanced: true       # cada paciente pesa lo mismo aunque aporte distinto nº de cortes
+  threshold: 0.5
+
+evaluation:
+  positive_class: mutant       # etiqueta 1 = IDH-mutante, 0 = IDH-wildtype
+  bootstrap: 2000              # remuestreos para intervalos de confianza al 95 %
