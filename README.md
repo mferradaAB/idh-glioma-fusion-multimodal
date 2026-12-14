@@ -1,5 +1,7 @@
 # Tesis: fusión multimodal MRI + datos clínicos para predicción de IDH en glioma
 
+Autor: Martin Alfonso Ferrada Barahona
+
 ## Estructura
 - `configs/config.yaml` — rutas centrales y resumen del diseño (lo leen los notebooks)
 - `configs/pipeline.yaml` — parámetros del pipeline: cohortes, preprocesamiento, backbones, cabeza, evaluación
