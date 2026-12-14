@@ -1,0 +1,15 @@
+evaluación,modelo,n,spearman_prob_edad
+LOO,clinical,99,-0.9447226427274201
+LOO,resnet50/baseline,99,-0.08161965507103072
+LOO,resnet50/fusion_single_level,99,-0.17093960836714306
+LOO,resnet50/fusion_attention,99,-0.4856326615390412
+LOO,vgg16/baseline,99,-0.2771731727407064
+LOO,vgg16/fusion_single_level,99,-0.3641597998650534
+LOO,vgg16/fusion_attention,99,-0.5650875252005427
+externa,clinical,65,-0.8905214112749704
+externa,resnet50/baseline,65,-0.29888829945841405
+externa,resnet50/fusion_single_level,65,-0.3817051291232866
+externa,resnet50/fusion_attention,65,-0.5650677132620047
+externa,vgg16/baseline,65,-0.38292945395465744
+externa,vgg16/fusion_single_level,65,-0.4883962929998911
+externa,vgg16/fusion_attention,65,-0.7437554721143872

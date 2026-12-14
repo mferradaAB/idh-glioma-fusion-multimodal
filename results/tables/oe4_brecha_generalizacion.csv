@@ -1,0 +1,8 @@
+modelo,auc_loo,auc_externa,brecha,brecha_ic95_inf,brecha_ic95_sup
+clinical,0.863,0.698,0.165,-0.019,0.369
+resnet50/baseline,0.653,0.643,0.01,-0.237,0.268
+resnet50/fusion_single_level,0.69,0.643,0.047,-0.186,0.293
+resnet50/fusion_attention,0.843,0.664,0.179,-0.003,0.378
+vgg16/baseline,0.726,0.681,0.045,-0.149,0.238
+vgg16/fusion_single_level,0.757,0.693,0.063,-0.128,0.26
+vgg16/fusion_attention,0.856,0.764,0.091,-0.055,0.248

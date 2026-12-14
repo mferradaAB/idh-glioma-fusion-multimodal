@@ -1,0 +1,9 @@
+modelo,evaluación,auc_término_imagen,auc_término_tabular,de_término_imagen,de_término_tabular
+resnet50/fusion_single_level,LOO,0.669,0.827,7.688,0.885
+resnet50/fusion_single_level,externa,0.615,0.734,8.495,0.709
+resnet50/fusion_attention,LOO,0.817,0.823,7.54,0.446
+resnet50/fusion_attention,externa,0.649,0.75,7.232,0.308
+vgg16/fusion_single_level,LOO,0.738,0.845,5.087,0.754
+vgg16/fusion_single_level,externa,0.686,0.747,4.851,0.796
+vgg16/fusion_attention,LOO,0.836,0.846,5.323,0.553
+vgg16/fusion_attention,externa,0.759,0.733,5.304,0.534

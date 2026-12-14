@@ -1,0 +1,132 @@
+{
+  "model": "fusion_single_level",
+  "train_cohort": "ucsf",
+  "tabular": [
+    "sex_male",
+    "wt_volume_log",
+    "et_volume_log",
+    "et_fraction_wt",
+    "et_present"
+  ],
+  "backbone": "resnet50",
+  "fusion": "single_level",
+  "train_config": {
+    "head": "mlp",
+    "hidden_dim": 256,
+    "dropout": 0.5,
+    "lr": 0.001,
+    "weight_decay": 0.001,
+    "epochs": 40,
+    "batch_size": 64,
+    "n_seeds": 3,
+    "class_weighting": true,
+    "patient_balanced": true,
+    "threshold": 0.5
+  },
+  "tab_hidden": 16,
+  "pretrained": true,
+  "loo": {
+    "n": 99,
+    "n_pos": 75,
+    "n_neg": 24,
+    "threshold": 0.5,
+    "auc": 0.6466666666666666,
+    "accuracy": 0.7474747474747475,
+    "balanced_accuracy": 0.6208333333333333,
+    "f1_macro": 0.6286571642910728,
+    "f1_class0": 0.4186046511627907,
+    "f1_class1": 0.8387096774193549,
+    "sensitivity": 0.8666666666666667,
+    "specificity": 0.375,
+    "confusion_matrix": {
+      "tn": 9,
+      "fp": 15,
+      "fn": 10,
+      "tp": 65
+    },
+    "ci95_bootstrap": {
+      "auc": [
+        0.5030347222222222,
+        0.7805694444444444
+      ],
+      "accuracy": [
+        0.6666666666666666,
+        0.8181818181818182
+      ],
+      "balanced_accuracy": [
+        0.5183333333333333,
+        0.7316666666666667
+      ],
+      "f1_macro": [
+        0.5180459963068659,
+        0.7423640597178469
+      ]
+    },
+    "ci95_auc_delong": [
+      0.5076224895347307,
+      0.7857108437986028
+    ]
+  },
+  "external": {
+    "n": 65,
+    "n_pos": 53,
+    "n_neg": 12,
+    "threshold": 0.5,
+    "auc": 0.5982704402515723,
+    "accuracy": 0.7538461538461538,
+    "balanced_accuracy": 0.5911949685534591,
+    "f1_macro": 0.5911949685534591,
+    "f1_class0": 0.3333333333333333,
+    "f1_class1": 0.8490566037735849,
+    "sensitivity": 0.8490566037735849,
+    "specificity": 0.3333333333333333,
+    "confusion_matrix": {
+      "tn": 4,
+      "fp": 8,
+      "fn": 8,
+      "tp": 45
+    },
+    "ci95_bootstrap": {
+      "auc": [
+        0.39937106918238996,
+        0.7924528301886793
+      ],
+      "accuracy": [
+        0.6615384615384615,
+        0.8461538461538461
+      ],
+      "balanced_accuracy": [
+        0.4567610062893082,
+        0.7389937106918238
+      ],
+      "f1_macro": [
+        0.45286195286195285,
+        0.726890756302521
+      ]
+    },
+    "ci95_auc_delong": [
+      0.39286238606916357,
+      0.8036784944339812
+    ]
+  },
+  "external_at_loo_youden_threshold": {
+    "n": 65,
+    "n_pos": 53,
+    "n_neg": 12,
+    "threshold": 0.566676914691925,
+    "auc": 0.5982704402515723,
+    "accuracy": 0.7538461538461538,
+    "balanced_accuracy": 0.5911949685534591,
+    "f1_macro": 0.5911949685534591,
+    "f1_class0": 0.3333333333333333,
+    "f1_class1": 0.8490566037735849,
+    "sensitivity": 0.8490566037735849,
+    "specificity": 0.3333333333333333,
+    "confusion_matrix": {
+      "tn": 4,
+      "fp": 8,
+      "fn": 8,
+      "tp": 45
+    }
+  }
+}

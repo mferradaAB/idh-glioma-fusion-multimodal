@@ -1,0 +1,27 @@
+evaluación,pregunta,modelo_1,modelo_2,auc_1,auc_2,dif_auc,dif_ic95_inf,dif_ic95_sup,z,p_delong,solo_1_acierta,solo_2_acierta,p_mcnemar,p_delong_holm,p_mcnemar_holm
+LOO,P1 backbone,resnet50/baseline,vgg16/baseline,0.6531,0.7256,-0.0725,-0.1778,0.0328,-1.3489,0.1774,4,6,0.7539,0.5321,1.0
+LOO,P2 imagen vs. clínico,resnet50/baseline,clinical,0.6531,0.8633,-0.2103,-0.3715,-0.049,-2.5558,0.0106,11,19,0.2005,0.0953,1.0
+LOO,P2 imagen vs. clínico,vgg16/baseline,clinical,0.7256,0.8633,-0.1378,-0.2845,0.0089,-1.8405,0.0657,12,18,0.3616,0.3285,1.0
+LOO,P3 fusión vs. clínico,resnet50/fusion_single_level,clinical,0.69,0.8633,-0.1733,-0.3274,-0.0193,-2.2052,0.0274,10,16,0.3269,0.2195,1.0
+LOO,P3 fusión vs. clínico,resnet50/fusion_attention,clinical,0.8428,0.8633,-0.0206,-0.1244,0.0833,-0.3881,0.6979,10,10,1.0,1.0,1.0
+LOO,P3 fusión vs. clínico,vgg16/fusion_single_level,clinical,0.7567,0.8633,-0.1067,-0.2422,0.0289,-1.5425,0.123,12,15,0.7011,0.4918,1.0
+LOO,P3 fusión vs. clínico,vgg16/fusion_attention,clinical,0.8556,0.8633,-0.0078,-0.1035,0.0879,-0.1593,0.8735,11,9,0.8238,1.0,1.0
+LOO,P4 fusión vs. imagen,resnet50/fusion_single_level,resnet50/baseline,0.69,0.6531,0.0369,0.0037,0.0702,2.1802,0.0292,4,2,0.6875,0.2195,1.0
+LOO,P4 fusión vs. imagen,resnet50/fusion_attention,resnet50/baseline,0.8428,0.6531,0.1897,0.099,0.2805,4.0973,0.0,11,3,0.0574,0.0005,0.6885
+LOO,P4 fusión vs. imagen,vgg16/fusion_single_level,vgg16/baseline,0.7567,0.7256,0.0311,0.0032,0.059,2.1864,0.0288,3,0,0.25,0.2195,1.0
+LOO,P4 fusión vs. imagen,vgg16/fusion_attention,vgg16/baseline,0.8556,0.7256,0.13,0.0556,0.2044,3.4263,0.0006,9,1,0.0215,0.0067,0.2793
+LOO,P5 entre fusiones,resnet50/fusion_single_level,resnet50/fusion_attention,0.69,0.8428,-0.1528,-0.2321,-0.0734,-3.7738,0.0002,2,8,0.1094,0.0019,1.0
+LOO,P5 entre fusiones,vgg16/fusion_single_level,vgg16/fusion_attention,0.7567,0.8556,-0.0989,-0.158,-0.0398,-3.2786,0.001,1,6,0.125,0.0104,1.0
+externa,P1 backbone,resnet50/baseline,vgg16/baseline,0.6431,0.6808,-0.0377,-0.2173,0.1418,-0.412,0.6803,6,7,1.0,1.0,1.0
+externa,P2 imagen vs. clínico,resnet50/baseline,clinical,0.6431,0.6981,-0.055,-0.3157,0.2057,-0.4138,0.679,7,9,0.8036,1.0,1.0
+externa,P2 imagen vs. clínico,vgg16/baseline,clinical,0.6808,0.6981,-0.0173,-0.2583,0.2238,-0.1406,0.8882,8,9,1.0,1.0,1.0
+externa,P3 fusión vs. clínico,resnet50/fusion_single_level,clinical,0.6431,0.6981,-0.055,-0.2833,0.1732,-0.4725,0.6365,8,10,0.8145,1.0,1.0
+externa,P3 fusión vs. clínico,resnet50/fusion_attention,clinical,0.6635,0.6981,-0.0346,-0.2438,0.1747,-0.324,0.7459,9,4,0.2668,1.0,1.0
+externa,P3 fusión vs. clínico,vgg16/fusion_single_level,clinical,0.6934,0.6981,-0.0047,-0.2363,0.2269,-0.0399,0.9682,7,5,0.7744,1.0,1.0
+externa,P3 fusión vs. clínico,vgg16/fusion_attention,clinical,0.7642,0.6981,0.066,-0.1077,0.2398,0.745,0.4563,5,1,0.2188,1.0,1.0
+externa,P4 fusión vs. imagen,resnet50/fusion_single_level,resnet50/baseline,0.6431,0.6431,0.0,-0.0527,0.0527,0.0,1.0,2,2,1.0,1.0,1.0
+externa,P4 fusión vs. imagen,resnet50/fusion_attention,resnet50/baseline,0.6635,0.6431,0.0204,-0.0886,0.1295,0.3674,0.7133,10,3,0.0923,1.0,1.0
+externa,P4 fusión vs. imagen,vgg16/fusion_single_level,vgg16/baseline,0.6934,0.6808,0.0126,-0.0236,0.0488,0.6809,0.4959,4,1,0.375,1.0,1.0
+externa,P4 fusión vs. imagen,vgg16/fusion_attention,vgg16/baseline,0.7642,0.6808,0.0833,-0.0186,0.1852,1.6028,0.109,8,3,0.2266,1.0,1.0
+externa,P5 entre fusiones,resnet50/fusion_single_level,resnet50/fusion_attention,0.6431,0.6635,-0.0204,-0.1125,0.0716,-0.4352,0.6634,2,9,0.0654,1.0,0.8506
+externa,P5 entre fusiones,vgg16/fusion_single_level,vgg16/fusion_attention,0.6934,0.7642,-0.0708,-0.1616,0.0201,-1.5265,0.1269,2,4,0.6875,1.0,1.0

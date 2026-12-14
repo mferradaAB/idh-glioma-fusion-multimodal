@@ -1,0 +1,53 @@
+16:36:21 | INFO | [clínico] LOO     → AUC 0.488 [0.361–0.622] | F1-macro 0.483 [0.388–0.577] | Acc 0.556 | Acc bal. 0.494
+16:36:21 | INFO | [resnet50/single_level] ucsf: 99 pacientes, 990 cortes, 5 variables tabulares
+16:37:00 | INFO | [resnet50/single_level] LOO 10/99 (38 s)
+16:37:20 | INFO | [resnet50/single_level] LOO 20/99 (59 s)
+16:37:40 | INFO | [resnet50/single_level] LOO 30/99 (79 s)
+16:38:01 | INFO | [resnet50/single_level] LOO 40/99 (99 s)
+16:38:21 | INFO | [resnet50/single_level] LOO 50/99 (120 s)
+16:38:42 | INFO | [resnet50/single_level] LOO 60/99 (140 s)
+16:39:02 | INFO | [resnet50/single_level] LOO 70/99 (161 s)
+16:39:22 | INFO | [resnet50/single_level] LOO 80/99 (181 s)
+16:39:42 | INFO | [resnet50/single_level] LOO 90/99 (201 s)
+16:40:01 | INFO | [resnet50/single_level] LOO 99/99 (219 s)
+16:40:21 | INFO | [resnet50/single_level] LOO     → AUC 0.647 [0.503–0.781] | F1-macro 0.629 [0.518–0.742] | Acc 0.747 | Acc bal. 0.621
+16:40:21 | INFO | [resnet50/single_level] Externa → AUC 0.598 [0.399–0.792] | F1-macro 0.591 [0.453–0.727] | Acc 0.754 | Acc bal. 0.591
+16:40:21 | INFO | [resnet50/attention] ucsf: 99 pacientes, 990 cortes, 5 variables tabulares
+16:40:45 | INFO | [resnet50/attention] LOO 10/99 (24 s)
+16:41:09 | INFO | [resnet50/attention] LOO 20/99 (47 s)
+16:41:32 | INFO | [resnet50/attention] LOO 30/99 (71 s)
+16:41:56 | INFO | [resnet50/attention] LOO 40/99 (95 s)
+16:42:19 | INFO | [resnet50/attention] LOO 50/99 (118 s)
+16:42:43 | INFO | [resnet50/attention] LOO 60/99 (142 s)
+16:43:07 | INFO | [resnet50/attention] LOO 70/99 (165 s)
+16:43:30 | INFO | [resnet50/attention] LOO 80/99 (189 s)
+16:43:54 | INFO | [resnet50/attention] LOO 90/99 (213 s)
+16:44:15 | INFO | [resnet50/attention] LOO 99/99 (234 s)
+16:44:37 | INFO | [resnet50/attention] LOO     → AUC 0.668 [0.529–0.807] | F1-macro 0.618 [0.499–0.739] | Acc 0.768 | Acc bal. 0.606
+16:44:37 | INFO | [resnet50/attention] Externa → AUC 0.605 [0.411–0.799] | F1-macro 0.645 [0.484–0.784] | Acc 0.815 | Acc bal. 0.629
+16:44:37 | INFO | [vgg16/single_level] ucsf: 99 pacientes, 990 cortes, 5 variables tabulares
+16:44:55 | INFO | [vgg16/single_level] LOO 10/99 (19 s)
+16:45:14 | INFO | [vgg16/single_level] LOO 20/99 (37 s)
+16:45:32 | INFO | [vgg16/single_level] LOO 30/99 (55 s)
+16:45:51 | INFO | [vgg16/single_level] LOO 40/99 (74 s)
+16:46:09 | INFO | [vgg16/single_level] LOO 50/99 (93 s)
+16:46:28 | INFO | [vgg16/single_level] LOO 60/99 (111 s)
+16:46:46 | INFO | [vgg16/single_level] LOO 70/99 (129 s)
+16:47:05 | INFO | [vgg16/single_level] LOO 80/99 (148 s)
+16:47:23 | INFO | [vgg16/single_level] LOO 90/99 (166 s)
+16:47:40 | INFO | [vgg16/single_level] LOO 99/99 (183 s)
+16:48:00 | INFO | [vgg16/single_level] LOO     → AUC 0.725 [0.593–0.835] | F1-macro 0.677 [0.566–0.781] | Acc 0.788 | Acc bal. 0.662
+16:48:00 | INFO | [vgg16/single_level] Externa → AUC 0.665 [0.492–0.829] | F1-macro 0.574 [0.454–0.710] | Acc 0.677 | Acc bal. 0.608
+16:48:00 | INFO | [vgg16/attention] ucsf: 99 pacientes, 990 cortes, 5 variables tabulares
+16:48:22 | INFO | [vgg16/attention] LOO 10/99 (22 s)
+16:48:44 | INFO | [vgg16/attention] LOO 20/99 (44 s)
+16:49:06 | INFO | [vgg16/attention] LOO 30/99 (65 s)
+16:49:27 | INFO | [vgg16/attention] LOO 40/99 (87 s)
+16:49:49 | INFO | [vgg16/attention] LOO 50/99 (109 s)
+16:50:11 | INFO | [vgg16/attention] LOO 60/99 (131 s)
+16:50:33 | INFO | [vgg16/attention] LOO 70/99 (153 s)
+16:50:55 | INFO | [vgg16/attention] LOO 80/99 (175 s)
+16:51:17 | INFO | [vgg16/attention] LOO 90/99 (196 s)
+16:51:36 | INFO | [vgg16/attention] LOO 99/99 (216 s)
+16:51:57 | INFO | [vgg16/attention] LOO     → AUC 0.737 [0.609–0.842] | F1-macro 0.633 [0.516–0.739] | Acc 0.768 | Acc bal. 0.620
+16:51:57 | INFO | [vgg16/attention] Externa → AUC 0.689 [0.513–0.852] | F1-macro 0.578 [0.453–0.712] | Acc 0.708 | Acc bal. 0.595

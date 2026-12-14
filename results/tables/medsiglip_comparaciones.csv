@@ -1,0 +1,15 @@
+evaluación,pregunta,modelo_1,modelo_2,auc_1,auc_2,dif_auc,dif_ic95_inf,dif_ic95_sup,p_delong
+LOO,A imagen: MedSigLIP vs. ImageNet,medsiglip/baseline,resnet50/baseline,0.8789,0.6531,0.2258,0.1133,0.3383,0.0001
+LOO,A imagen: MedSigLIP vs. ImageNet,medsiglip/baseline,vgg16/baseline,0.8789,0.7256,0.1533,0.0589,0.2477,0.0015
+LOO,B vs. clínico,medsiglip/baseline,clinical,0.8789,0.8633,0.0156,-0.096,0.1271,0.7846
+LOO,B vs. clínico,medsiglip/fusion_single_level,clinical,0.8683,0.8633,0.005,-0.1026,0.1126,0.9274
+LOO,B vs. clínico,medsiglip/fusion_attention,clinical,0.9,0.8633,0.0367,-0.0659,0.1393,0.4836
+LOO,C fusión vs. su imagen,medsiglip/fusion_single_level,medsiglip/baseline,0.8683,0.8789,-0.0106,-0.0291,0.0079,0.2634
+LOO,C fusión vs. su imagen,medsiglip/fusion_attention,medsiglip/baseline,0.9,0.8789,0.0211,-0.0033,0.0455,0.0902
+externa,A imagen: MedSigLIP vs. ImageNet,medsiglip/baseline,resnet50/baseline,0.7264,0.6431,0.0833,-0.0749,0.2415,0.3018
+externa,A imagen: MedSigLIP vs. ImageNet,medsiglip/baseline,vgg16/baseline,0.7264,0.6808,0.0456,-0.1016,0.1928,0.5437
+externa,B vs. clínico,medsiglip/baseline,clinical,0.7264,0.6981,0.0283,-0.1725,0.2291,0.7824
+externa,B vs. clínico,medsiglip/fusion_single_level,clinical,0.7091,0.6981,0.011,-0.1954,0.2174,0.9168
+externa,B vs. clínico,medsiglip/fusion_attention,clinical,0.7296,0.6981,0.0314,-0.1446,0.2075,0.7263
+externa,C fusión vs. su imagen,medsiglip/fusion_single_level,medsiglip/baseline,0.7091,0.7264,-0.0173,-0.0455,0.0109,0.2299
+externa,C fusión vs. su imagen,medsiglip/fusion_attention,medsiglip/baseline,0.7296,0.7264,0.0031,-0.0412,0.0475,0.8895

@@ -1,0 +1,15 @@
+modelo,evaluación,brier,brier_referencia,p_media_mutante,p_media_wildtype,frac_extremas
+clinical,LOO,0.14,0.184,0.725,0.3,0.01
+clinical,externa,0.189,0.151,0.735,0.519,0.046
+resnet50/baseline,LOO,0.19,0.184,0.824,0.633,0.323
+resnet50/baseline,externa,0.225,0.151,0.706,0.484,0.323
+resnet50/fusion_single_level,LOO,0.174,0.184,0.846,0.606,0.343
+resnet50/fusion_single_level,externa,0.211,0.151,0.733,0.552,0.292
+resnet50/fusion_attention,LOO,0.124,0.184,0.916,0.538,0.455
+resnet50/fusion_attention,externa,0.187,0.151,0.867,0.769,0.508
+vgg16/baseline,LOO,0.166,0.184,0.819,0.585,0.242
+vgg16/baseline,externa,0.19,0.151,0.725,0.554,0.215
+vgg16/fusion_single_level,LOO,0.156,0.184,0.835,0.575,0.253
+vgg16/fusion_single_level,externa,0.195,0.151,0.728,0.534,0.2
+vgg16/fusion_attention,LOO,0.122,0.184,0.886,0.492,0.313
+vgg16/fusion_attention,externa,0.178,0.151,0.783,0.505,0.338

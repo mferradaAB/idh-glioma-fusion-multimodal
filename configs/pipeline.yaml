@@ -111,6 +111,30 @@ train:
   patient_balanced: true       # cada paciente pesa lo mismo aunque aporte distinto nº de cortes
   threshold: 0.5
 
+# ---------------------------------------------------------------------
+# Modelos multimodales (OE3): imagen + variables clínicas y descriptores
+# Fijados a priori (22/10/2026), antes de ver resultados. La rama de imagen
+# y el entrenamiento usan EXACTAMENTE los hiperparámetros de `train`.
+# ---------------------------------------------------------------------
+fusion:
+  # variables tabulares por paciente (definidas en train_fusion.TABULAR)
+  # et_fraction_tc se excluye: depende de la etiqueta 1, que en UCSF-PDGM solo tienen 13/99
+  tabular: [age, sex_male, wt_volume_log, et_volume_log, et_fraction_wt, et_present]
+  methods: [single_level, attention]   # ambas son fusión intermedia
+  tab_hidden: 16               # dimensión de la rama clínica
+  clinical_C: 1.0              # regresión logística L2 del modelo solo clínico (referencia)
+
 evaluation:
   positive_class: mutant       # etiqueta 1 = IDH-mutante, 0 = IDH-wildtype
   bootstrap: 2000              # remuestreos para intervalos de confianza al 95 %
+
+# ---------------------------------------------------------------------
+# Interpretabilidad (OE5), fijada el 22/10/2026 antes de correr con datos reales
+# ---------------------------------------------------------------------
+interpretability:
+  models: [baseline, fusion_single_level, fusion_attention]   # baseline = referencia para imagen
+  n_permutations: 30           # permutaciones por variable tabular
+  occlusion_value: 0.0         # valor del canal ocluido (0 = fondo, fuera del cerebro)
+  gradcam_layer:               # última capa convolucional (nombre del submódulo en el backbone)
+    vgg16: "0.0.29"            # ReLU de conv5_3 (14 × 14)
+    resnet50: "0.7"            # layer4 (7 × 7)

@@ -1,0 +1,21 @@
+evaluación,modelo 1,modelo 2,AUC 1,AUC 2,dif. AUC,p DeLong,p McNemar,p DeLong (Holm)
+LOO,resnet50/fusion_single_level,clinical,0.69,0.8633,-0.1733,0.0274,0.3269,0.1646
+LOO,resnet50/fusion_single_level,resnet50/baseline,0.69,0.6531,0.0369,0.0292,0.6875,0.1646
+LOO,resnet50/fusion_attention,clinical,0.8428,0.8633,-0.0206,0.6979,1.0,1.0
+LOO,resnet50/fusion_attention,resnet50/baseline,0.8428,0.6531,0.1897,0.0,0.0574,0.0004
+LOO,resnet50/fusion_single_level,resnet50/fusion_attention,0.69,0.8428,-0.1528,0.0002,0.1094,0.0014
+LOO,vgg16/fusion_single_level,clinical,0.7567,0.8633,-0.1067,0.123,0.7011,0.3689
+LOO,vgg16/fusion_single_level,vgg16/baseline,0.7567,0.7256,0.0311,0.0288,0.25,0.1646
+LOO,vgg16/fusion_attention,clinical,0.8556,0.8633,-0.0078,0.8735,0.8238,1.0
+LOO,vgg16/fusion_attention,vgg16/baseline,0.8556,0.7256,0.13,0.0006,0.0215,0.0049
+LOO,vgg16/fusion_single_level,vgg16/fusion_attention,0.7567,0.8556,-0.0989,0.001,0.125,0.0073
+externa,resnet50/fusion_single_level,clinical,0.6431,0.6981,-0.055,0.6365,0.8145,1.0
+externa,resnet50/fusion_single_level,resnet50/baseline,0.6431,0.6431,0.0,1.0,1.0,1.0
+externa,resnet50/fusion_attention,clinical,0.6635,0.6981,-0.0346,0.7459,0.2668,1.0
+externa,resnet50/fusion_attention,resnet50/baseline,0.6635,0.6431,0.0204,0.7133,0.0923,1.0
+externa,resnet50/fusion_single_level,resnet50/fusion_attention,0.6431,0.6635,-0.0204,0.6634,0.0654,1.0
+externa,vgg16/fusion_single_level,clinical,0.6934,0.6981,-0.0047,0.9682,0.7744,1.0
+externa,vgg16/fusion_single_level,vgg16/baseline,0.6934,0.6808,0.0126,0.4959,0.375,1.0
+externa,vgg16/fusion_attention,clinical,0.7642,0.6981,0.066,0.4563,0.2188,1.0
+externa,vgg16/fusion_attention,vgg16/baseline,0.7642,0.6808,0.0833,0.109,0.2266,1.0
+externa,vgg16/fusion_single_level,vgg16/fusion_attention,0.6934,0.7642,-0.0708,0.1269,0.6875,1.0

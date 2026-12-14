@@ -11,6 +11,7 @@ Por paciente:
 Salidas (en data/processed/slices/<cohorte>/ y data/processed/descriptors/):
   <paciente>.npz              cortes (k, 3, 224, 224) float16 + índices de corte
   descriptors_<cohorte>.csv   volúmenes y fracciones de realce por paciente
+`tumor_masks` (para OE5) agrega data/processed/masks/<cohorte>/<paciente>.npz.
 """
 from __future__ import annotations
 
@@ -85,7 +86,8 @@ def enhancement_descriptors(seg: np.ndarray, zooms, et_label: int, ncr_label: in
     }
 
 
-def process_patient(row: pd.Series, p: dict) -> tuple[np.ndarray, np.ndarray, dict]:
+def _load_patient(row: pd.Series, p: dict):
+    """Volúmenes normalizados (C, X, Y, Z), segmentación, máscara de cerebro y tamaño de vóxel."""
     vols, zooms_ref, shape_ref = [], None, None
     for ch in p["channels"]:
         v, z = load_canonical(row[ch])
@@ -101,16 +103,48 @@ def process_patient(row: pd.Series, p: dict) -> tuple[np.ndarray, np.ndarray, di
 
     brain = np.any(np.stack(vols) > 0, axis=0)
     norm = np.stack([normalize(v, brain, tuple(p["clip_percentiles"])) for v in vols])   # (C, X, Y, Z)
-    idx = select_slices(seg, p["n_slices"], p["min_tumor_voxels"])
+    return norm, seg, brain, zooms_ref
 
+
+def _to_slices(arr: np.ndarray, idx: np.ndarray, brain: np.ndarray, p: dict) -> torch.Tensor:
+    """(C, X, Y, Z) → cortes (k, C, size, size) con el mismo recorte, rotación y redimensionado."""
     if p.get("crop_to_brain", True):
         sx, sy = brain_square_box(brain)
-        norm = crop_pad(norm, sx, sy)
-    sl = torch.from_numpy(norm[..., idx]).permute(3, 0, 1, 2)            # (k, C, X, Y)
+        arr = crop_pad(arr, sx, sy)
+    sl = torch.from_numpy(arr[..., idx]).permute(3, 0, 1, 2)             # (k, C, X, Y)
     sl = torch.rot90(sl, k=1, dims=(2, 3))                                 # orientación radiológica habitual
-    sl = F.interpolate(sl, size=(p["image_size"],) * 2, mode="bilinear", align_corners=False)
-    desc = enhancement_descriptors(seg, zooms_ref, p["enhancing_label"], p["necrosis_label"])
+    return F.interpolate(sl, size=(p["image_size"],) * 2, mode="bilinear", align_corners=False)
+
+
+def process_patient(row: pd.Series, p: dict) -> tuple[np.ndarray, np.ndarray, dict]:
+    norm, seg, brain, zooms = _load_patient(row, p)
+    idx = select_slices(seg, p["n_slices"], p["min_tumor_voxels"])
+    sl = _to_slices(norm, idx, brain, p)
+    desc = enhancement_descriptors(seg, zooms, p["enhancing_label"], p["necrosis_label"])
     return sl.clamp(0, 1).numpy().astype(np.float16), idx, desc
+
+
+def tumor_masks(cfg: dict) -> None:
+    """Máscara del tumor completo (segmentación > 0) alineada con los cortes ya guardados (para Grad-CAM, OE5).
+
+    Repite la geometría del preprocesamiento con los mismos índices de corte y comprueba que las
+    imágenes reconstruidas coinciden con las guardadas, así la máscara corresponde píxel a píxel.
+    Salida: data/processed/masks/<cohorte>/<paciente>.npz con `mask` (k, size, size) booleana.
+    """
+    p = cfg["preprocess"]
+    for name in cfg["cohorts"]:
+        man = pd.read_csv(out_dir(cfg, "manifest") / f"manifest_{name}.csv")
+        sdir, mdir = out_dir(cfg, "slices", name), out_dir(cfg, "masks", name)
+        for _, row in man.iterrows():
+            saved = np.load(sdir / f"{row.patient_id}.npz")
+            norm, seg, brain, _ = _load_patient(row, p)
+            idx = saved["slice_index"]
+            sl = _to_slices(norm, idx, brain, p).clamp(0, 1).numpy().astype(np.float16)
+            if not np.array_equal(sl, saved["slices"]):
+                raise ValueError(f"[{name}] {row.patient_id}: los cortes reconstruidos no coinciden con los guardados")
+            m = _to_slices((seg > 0).astype(np.float32)[None], idx, brain, p)[:, 0] >= 0.5
+            np.savez_compressed(mdir / f"{row.patient_id}.npz", mask=m.numpy())
+        LOG.info("[%s] máscaras de tumor de %d pacientes", name, len(man))
 
 
 def run(cfg: dict) -> dict[str, pd.DataFrame]:

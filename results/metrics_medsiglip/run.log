@@ -1,0 +1,66 @@
+17:28:42 | INFO | dispositivo: cuda
+17:28:42 | INFO | [medsiglip] cargando backbone (la primera vez descarga los pesos ImageNet)
+Loading weights:   0%|          | 0/448 [00:00<?, ?it/s]Loading weights: 100%|██████████| 448/448 [00:00<00:00, 14418.39it/s]
+[transformers] [1mSiglipVisionModel LOAD REPORT[0m from: google/medsiglip-448
+Key                                                          | Status     |  | 
+-------------------------------------------------------------+------------+--+-
+
+17:28:44 | INFO | [medsiglip/ucsf] extrayendo paciente 1/99
+17:29:28 | INFO | [medsiglip/ucsf] extrayendo paciente 11/99
+17:30:11 | INFO | [medsiglip/ucsf] extrayendo paciente 21/99
+17:30:54 | INFO | [medsiglip/ucsf] extrayendo paciente 31/99
+17:31:38 | INFO | [medsiglip/ucsf] extrayendo paciente 41/99
+17:32:22 | INFO | [medsiglip/ucsf] extrayendo paciente 51/99
+17:33:05 | INFO | [medsiglip/ucsf] extrayendo paciente 61/99
+17:33:48 | INFO | [medsiglip/ucsf] extrayendo paciente 71/99
+17:34:32 | INFO | [medsiglip/ucsf] extrayendo paciente 81/99
+17:35:15 | INFO | [medsiglip/ucsf] extrayendo paciente 91/99
+17:35:57 | INFO | [medsiglip/ucsf] 990 cortes de 99 pacientes, D=1152
+17:35:57 | INFO | [medsiglip/tcga] extrayendo paciente 1/65
+17:36:40 | INFO | [medsiglip/tcga] extrayendo paciente 11/65
+17:37:23 | INFO | [medsiglip/tcga] extrayendo paciente 21/65
+17:38:07 | INFO | [medsiglip/tcga] extrayendo paciente 31/65
+17:38:50 | INFO | [medsiglip/tcga] extrayendo paciente 41/65
+17:39:33 | INFO | [medsiglip/tcga] extrayendo paciente 51/65
+17:40:17 | INFO | [medsiglip/tcga] extrayendo paciente 61/65
+17:40:40 | INFO | [medsiglip/tcga] 650 cortes de 65 pacientes, D=1152
+17:40:43 | INFO | [medsiglip] ucsf: 99 pacientes (75 IDH-mut / 24 IDH-wt), 990 cortes
+17:41:07 | INFO | [medsiglip] LOO 10/99 (24 s)
+17:41:22 | INFO | [medsiglip] LOO 20/99 (39 s)
+17:41:38 | INFO | [medsiglip] LOO 30/99 (55 s)
+17:41:53 | INFO | [medsiglip] LOO 40/99 (70 s)
+17:42:09 | INFO | [medsiglip] LOO 50/99 (86 s)
+17:42:24 | INFO | [medsiglip] LOO 60/99 (101 s)
+17:42:39 | INFO | [medsiglip] LOO 70/99 (116 s)
+17:42:55 | INFO | [medsiglip] LOO 80/99 (132 s)
+17:43:10 | INFO | [medsiglip] LOO 90/99 (147 s)
+17:43:24 | INFO | [medsiglip] LOO 99/99 (161 s)
+17:43:44 | INFO | [medsiglip] LOO      → AUC 0.879 [0.787–0.948] | F1-macro 0.835 [0.739–0.915] | Acc 0.879 | Acc bal. 0.835
+17:43:44 | INFO | [medsiglip] Externa  → AUC 0.726 [0.593–0.854] | F1-macro 0.549 [0.425–0.695] | Acc 0.785 | Acc bal. 0.546
+17:44:05 | INFO | [clínico] LOO     → AUC 0.863 [0.764–0.942] | F1-macro 0.796 [0.705–0.881] | Acc 0.838 | Acc bal. 0.823
+17:44:05 | INFO | [medsiglip/single_level] ucsf: 99 pacientes, 990 cortes, 6 variables tabulares
+17:44:25 | INFO | [medsiglip/single_level] LOO 10/99 (21 s)
+17:44:44 | INFO | [medsiglip/single_level] LOO 20/99 (40 s)
+17:45:03 | INFO | [medsiglip/single_level] LOO 30/99 (58 s)
+17:45:22 | INFO | [medsiglip/single_level] LOO 40/99 (77 s)
+17:45:43 | INFO | [medsiglip/single_level] LOO 50/99 (98 s)
+17:46:02 | INFO | [medsiglip/single_level] LOO 60/99 (117 s)
+17:46:20 | INFO | [medsiglip/single_level] LOO 70/99 (136 s)
+17:46:39 | INFO | [medsiglip/single_level] LOO 80/99 (155 s)
+17:46:59 | INFO | [medsiglip/single_level] LOO 90/99 (174 s)
+17:47:16 | INFO | [medsiglip/single_level] LOO 99/99 (191 s)
+17:47:36 | INFO | [medsiglip/single_level] LOO     → AUC 0.868 [0.779–0.939] | F1-macro 0.791 [0.688–0.878] | Acc 0.848 | Acc bal. 0.787
+17:47:36 | INFO | [medsiglip/single_level] Externa → AUC 0.709 [0.568–0.843] | F1-macro 0.586 [0.435–0.726] | Acc 0.785 | Acc bal. 0.578
+17:47:36 | INFO | [medsiglip/attention] ucsf: 99 pacientes, 990 cortes, 6 variables tabulares
+17:47:59 | INFO | [medsiglip/attention] LOO 10/99 (23 s)
+17:48:21 | INFO | [medsiglip/attention] LOO 20/99 (45 s)
+17:48:43 | INFO | [medsiglip/attention] LOO 30/99 (67 s)
+17:49:05 | INFO | [medsiglip/attention] LOO 40/99 (89 s)
+17:49:27 | INFO | [medsiglip/attention] LOO 50/99 (111 s)
+17:49:49 | INFO | [medsiglip/attention] LOO 60/99 (133 s)
+17:50:11 | INFO | [medsiglip/attention] LOO 70/99 (155 s)
+17:50:33 | INFO | [medsiglip/attention] LOO 80/99 (177 s)
+17:50:55 | INFO | [medsiglip/attention] LOO 90/99 (199 s)
+17:51:16 | INFO | [medsiglip/attention] LOO 99/99 (220 s)
+17:51:36 | INFO | [medsiglip/attention] LOO     → AUC 0.900 [0.818–0.963] | F1-macro 0.813 [0.717–0.893] | Acc 0.859 | Acc bal. 0.822
+17:51:36 | INFO | [medsiglip/attention] Externa → AUC 0.730 [0.596–0.852] | F1-macro 0.599 [0.435–0.744] | Acc 0.800 | Acc bal. 0.587

@@ -95,8 +95,9 @@ def delong_test(y, p1, p2) -> dict:
     aucs, cov = _delong_cov(y, np.vstack([p1, p2]).astype(float))
     var = cov[0, 0] + cov[1, 1] - 2 * cov[0, 1]
     diff = aucs[0] - aucs[1]
-    z = diff / np.sqrt(var) if var > 0 else 0.0
-    return {"auc_1": float(aucs[0]), "auc_2": float(aucs[1]), "diff": float(diff),
+    se = float(np.sqrt(var)) if var > 0 else 0.0
+    z = diff / se if se > 0 else 0.0
+    return {"auc_1": float(aucs[0]), "auc_2": float(aucs[1]), "diff": float(diff), "se": se,
             "z": float(z), "p_value": float(2 * stats.norm.sf(abs(z)))}
 
 

@@ -29,9 +29,44 @@ from .common import LOG, base_parser, get_device, load_config, out_dir, set_seed
 IMAGENET_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 IMAGENET_STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
+MEDSIGLIP_ID = "google/medsiglip-448"     # codificador de imagen de MedGemma (repositorio con licencia en Hugging Face)
+SIGLIP_MEAN = torch.full((1, 3, 1, 1), 0.5)   # normalización del procesador de SigLIP: [0, 1] → [-1, 1]
+SIGLIP_STD = torch.full((1, 3, 1, 1), 0.5)
+
+
+class MedSigLIP(nn.Module):
+    """Codificador de imagen de MedGemma (MedSigLIP-448, ViT), congelado.
+
+    Recibe los mismos cortes (B, 3, 224, 224) que los otros backbones, ya normalizados, y los
+    lleva a 448 × 448 (resolución nativa) por interpolación bilineal. Devuelve el embedding de
+    la cabeza de atención (`pooler_output`, D = 1152). Corre en bfloat16 en GPU por memoria y
+    velocidad; la salida se devuelve en float32.
+    """
+
+    def __init__(self, pretrained: bool):
+        super().__init__()
+        from transformers import SiglipVisionConfig, SiglipVisionModel   # dependencia solo de este backbone
+        self.model = (SiglipVisionModel.from_pretrained(MEDSIGLIP_ID) if pretrained
+                      else SiglipVisionModel(SiglipVisionConfig.from_pretrained(MEDSIGLIP_ID)))
+        self.size = self.model.config.image_size
+        self.dim = self.model.config.hidden_size
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = F.interpolate(x, size=(self.size, self.size), mode="bilinear", align_corners=False)
+        with torch.autocast(device_type=x.device.type, dtype=torch.bfloat16, enabled=x.is_cuda):
+            return self.model(pixel_values=x).pooler_output.float()
+
 
 def build_backbone(name: str, pretrained: bool) -> tuple[nn.Module, int]:
-    """Backbone sin capas densas de clasificación + pooling global promedio."""
+    """Backbone sin capas densas de clasificación + pooling global promedio
+    (MedSigLIP: pooling por atención, propio del modelo). Si el módulo tiene el atributo
+    `norm` = (media, DE), `embed` normaliza con esos valores en vez de los de ImageNet."""
+    if name == "medsiglip":
+        net = MedSigLIP(pretrained)
+        net.norm = (SIGLIP_MEAN, SIGLIP_STD)
+        for prm in net.parameters():
+            prm.requires_grad_(False)
+        return net.eval(), net.dim
     if name == "resnet50":
         m = models.resnet50(weights=models.ResNet50_Weights.IMAGENET1K_V1 if pretrained else None)
         body, dim = nn.Sequential(*list(m.children())[:-1]), 2048          # hasta avgpool
@@ -65,9 +100,10 @@ def random_augment(x: torch.Tensor, a: dict, g: torch.Generator) -> torch.Tensor
 @torch.no_grad()
 def embed(net: nn.Module, x: torch.Tensor, device, bs: int) -> np.ndarray:
     out = []
+    mean, std = (t.to(device) for t in getattr(net, "norm", (IMAGENET_MEAN, IMAGENET_STD)))
     for i in range(0, len(x), bs):
         b = x[i:i + bs].to(device, dtype=torch.float32)
-        b = (b - IMAGENET_MEAN.to(device)) / IMAGENET_STD.to(device)
+        b = (b - mean) / std
         out.append(net(b).float().cpu())
     return torch.cat(out).numpy()
 
