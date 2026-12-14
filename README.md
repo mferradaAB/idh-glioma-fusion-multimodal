@@ -52,8 +52,8 @@ Las imágenes y los datos clínicos **no se incluyen en este repositorio**. Son 
 
 | Cohorte | Uso | Colección TCIA | Dónde va |
 |---|---|---|---|
-| UCSF-PDGM (v5) | entrenamiento, LOO | UCSF-PDGM, DOI 10.7937/tcia.bdgf-8v37 | NIfTI en `data/raw/UCSF-PDGM-v5/`; CSV clínico en `data/interim/UCSF-PDGM-metadata_v5.csv` |
-| BraTS-TCGA-LGG | validación externa | BraTS-TCGA-LGG, DOI 10.7937/K9/TCIA.2017.GJQ7R0EF | NIfTI en `data/raw/BraTS-TCGA-LGG/` |
+| UCSF-PDGM (v5) | entrenamiento, LOO | UCSF-PDGM, DOI [10.7937/tcia.bdgf-8v37](https://doi.org/10.7937/tcia.bdgf-8v37) | NIfTI en `data/raw/UCSF-PDGM-v5/`; CSV clínico en `data/interim/UCSF-PDGM-metadata_v5.csv` |
+| BraTS-TCGA-LGG | validación externa | BraTS-TCGA-LGG, DOI [10.7937/K9/TCIA.2017.GJQ7R0EF](https://doi.org/10.7937/K9/TCIA.2017.GJQ7R0EF) | NIfTI en `data/raw/BraTS-TCGA-LGG/` |
 
 El estado IDH de BraTS-TCGA-LGG se obtiene de cBioPortal (estudios `lgg_tcga` y `lgg_tcga_pan_can_atlas_2018`) con `notebooks/01_conteo_cohorte.ipynb`; el resultado ya está versionado en `results/tables/cohorte_brats_lgg.csv`. Las rutas y los nombres de columna esperados están en `configs/pipeline.yaml`.
 
