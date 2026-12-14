@@ -13,3 +13,13 @@ results/models/
 
 # Datos sintéticos de prueba (tests/make_synthetic.py)
 synthetic_data/
+
+# Documentos personales y del informe: no son parte del código publicado
+Informe/
+/*.pdf
+/*.zip
+/cambios_version_profesor.md
+/Referencias recientes estado del arte IDH.md
+
+# Configuración local de herramientas
+.claude/settings.local.json
